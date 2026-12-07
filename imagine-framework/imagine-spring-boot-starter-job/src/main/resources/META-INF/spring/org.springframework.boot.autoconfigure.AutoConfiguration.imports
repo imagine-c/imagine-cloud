@@ -1,0 +1,2 @@
+com.coder.imagine.framework.quartz.config.ImagineXxlJobAutoConfiguration
+com.coder.imagine.framework.quartz.config.ImagineAsyncAutoConfiguration

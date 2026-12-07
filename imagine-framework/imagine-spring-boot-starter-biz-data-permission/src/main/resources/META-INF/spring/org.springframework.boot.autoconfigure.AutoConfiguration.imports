@@ -1,0 +1,3 @@
+com.coder.imagine.framework.datapermission.config.ImagineDataPermissionAutoConfiguration
+com.coder.imagine.framework.datapermission.config.ImagineDeptDataPermissionAutoConfiguration
+com.coder.imagine.framework.datapermission.config.ImagineDataPermissionRpcAutoConfiguration

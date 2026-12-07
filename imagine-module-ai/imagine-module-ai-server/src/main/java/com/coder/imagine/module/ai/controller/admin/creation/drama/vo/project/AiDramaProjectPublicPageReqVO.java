@@ -1,0 +1,23 @@
+package com.coder.imagine.module.ai.controller.admin.creation.drama.vo.project;
+
+import com.coder.imagine.framework.common.pojo.PageParam;
+import com.coder.imagine.framework.common.validation.InEnum;
+import com.coder.imagine.module.ai.enums.creation.drama.AiDramaDurationTypeEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+@Schema(description = "管理后台 - AI 短剧公开作品分页 Request VO")
+@Data
+public class AiDramaProjectPublicPageReqVO extends PageParam {
+
+    @Schema(description = "关键字：作品名称或画风", example = "地铁")
+    private String keyword;
+
+    @Schema(description = "画幅：按成片实际使用的画幅筛选", example = "9:16")
+    private String aspectRatio;
+
+    @Schema(description = "时长", example = "1")
+    @InEnum(value = AiDramaDurationTypeEnum.class, message = "时长必须是 {value}")
+    private Integer durationType;
+
+}

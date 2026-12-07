@@ -1,0 +1,8 @@
+com.coder.imagine.framework.apilog.config.ImagineApiLogAutoConfiguration
+com.coder.imagine.framework.jackson.config.ImagineJacksonAutoConfiguration
+com.coder.imagine.framework.swagger.config.ImagineSwaggerAutoConfiguration
+com.coder.imagine.framework.web.config.ImagineWebAutoConfiguration
+com.coder.imagine.framework.apilog.config.ImagineApiLogRpcAutoConfiguration
+com.coder.imagine.framework.xss.config.ImagineXssAutoConfiguration
+com.coder.imagine.framework.banner.config.ImagineBannerAutoConfiguration
+com.coder.imagine.framework.encrypt.config.ImagineApiEncryptAutoConfiguration

@@ -1,0 +1,5 @@
+com.coder.imagine.framework.security.config.ImagineSecurityRpcAutoConfiguration
+com.coder.imagine.framework.security.config.ImagineSecurityAutoConfiguration
+com.coder.imagine.framework.security.config.ImagineWebSecurityConfigurerAdapter
+com.coder.imagine.framework.operatelog.config.ImagineOperateLogConfiguration
+com.coder.imagine.framework.operatelog.config.ImagineOperateLogRpcAutoConfiguration

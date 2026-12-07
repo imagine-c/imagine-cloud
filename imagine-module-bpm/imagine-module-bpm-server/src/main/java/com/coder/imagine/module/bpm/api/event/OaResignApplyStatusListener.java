@@ -1,0 +1,31 @@
+package com.coder.imagine.module.bpm.api.event;
+
+import com.coder.imagine.module.bpm.framework.flowable.core.util.BpmHttpRequestUtils;
+import jakarta.annotation.Resource;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.client.RestTemplate;
+
+/**
+ * 离职申请审批结果的 HTTP 转发监听器
+ *
+ * @author imagine源码
+ */
+public class OaResignApplyStatusListener extends BpmProcessInstanceStatusEventListener {
+
+    @Resource
+    private RestTemplate loadBalancedRestTemplate;
+
+    @Override
+    public String getProcessDefinitionKey() {
+        return "oa_resign_apply";
+    }
+
+    @Override
+    public void onEvent(@RequestBody @Valid BpmProcessInstanceStatusEvent event) {
+        BpmHttpRequestUtils.executeBpmHttpRequest(event,
+                "http://oa-server/rpc-api/oa/resign-apply/update-audit-status",
+                loadBalancedRestTemplate);
+    }
+
+}

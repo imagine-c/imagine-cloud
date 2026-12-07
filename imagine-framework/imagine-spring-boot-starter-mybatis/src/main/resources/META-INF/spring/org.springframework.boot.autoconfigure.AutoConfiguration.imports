@@ -1,0 +1,3 @@
+com.coder.imagine.framework.datasource.config.ImagineDataSourceAutoConfiguration
+com.coder.imagine.framework.mybatis.config.ImagineMybatisAutoConfiguration
+com.coder.imagine.framework.translate.config.ImagineTranslateAutoConfiguration

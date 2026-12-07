@@ -1,0 +1,4 @@
+com.coder.imagine.framework.idempotent.config.ImagineIdempotentConfiguration
+com.coder.imagine.framework.lock4j.config.ImagineLock4jConfiguration
+com.coder.imagine.framework.ratelimiter.config.ImagineRateLimiterConfiguration
+com.coder.imagine.framework.signature.config.ImagineApiSignatureAutoConfiguration

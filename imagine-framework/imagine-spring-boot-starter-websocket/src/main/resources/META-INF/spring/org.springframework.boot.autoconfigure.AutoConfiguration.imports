@@ -1,0 +1,2 @@
+com.coder.imagine.framework.websocket.config.ImagineWebSocketAutoConfiguration
+com.coder.imagine.framework.sse.config.ImagineSseAutoConfiguration

@@ -1,0 +1,3 @@
+com.coder.imagine.framework.mq.redis.config.ImagineRedisMQProducerAutoConfiguration
+com.coder.imagine.framework.mq.redis.config.ImagineRedisMQConsumerAutoConfiguration
+com.coder.imagine.framework.mq.rabbitmq.config.ImagineRabbitMQAutoConfiguration

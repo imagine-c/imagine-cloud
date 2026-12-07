@@ -1,0 +1,2 @@
+com.coder.imagine.framework.redis.config.ImagineRedisAutoConfiguration
+com.coder.imagine.framework.redis.config.ImagineCacheAutoConfiguration

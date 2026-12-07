@@ -1,0 +1,39 @@
+package com.coder.imagine.module.fms.dal.mysql.config;
+
+import com.coder.imagine.framework.mybatis.core.mapper.BaseMapperX;
+import com.coder.imagine.framework.mybatis.core.query.LambdaQueryWrapperX;
+import com.coder.imagine.module.fms.dal.dataobject.config.FmsAuxiliaryTypeDO;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * FMS 辅助核算类别 Mapper
+ *
+ * @author imagine源码
+ */
+@Mapper
+public interface FmsAuxiliaryTypeMapper extends BaseMapperX<FmsAuxiliaryTypeDO> {
+
+    default List<FmsAuxiliaryTypeDO> selectListByAccountSetId(Long accountSetId) {
+        return selectList(new LambdaQueryWrapperX<FmsAuxiliaryTypeDO>()
+                .eq(FmsAuxiliaryTypeDO::getAccountSetId, accountSetId)
+                .orderByAsc(FmsAuxiliaryTypeDO::getType)
+                .orderByAsc(FmsAuxiliaryTypeDO::getId));
+    }
+
+    default List<FmsAuxiliaryTypeDO> selectListByIdsAndAccountSetId(
+            Collection<Long> ids, Long accountSetId) {
+        return selectList(new LambdaQueryWrapperX<FmsAuxiliaryTypeDO>()
+                .in(FmsAuxiliaryTypeDO::getId, ids)
+                .eq(FmsAuxiliaryTypeDO::getAccountSetId, accountSetId));
+    }
+
+    default FmsAuxiliaryTypeDO selectByAccountSetIdAndName(Long accountSetId, String name) {
+        return selectOne(new LambdaQueryWrapperX<FmsAuxiliaryTypeDO>()
+                .eq(FmsAuxiliaryTypeDO::getAccountSetId, accountSetId)
+                .eq(FmsAuxiliaryTypeDO::getName, name));
+    }
+
+}
