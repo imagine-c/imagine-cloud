@@ -1,6 +1,5 @@
 package com.coder.imagine.module.ai.framework.ai.core.model.image;
 
-import cn.hutool.system.SystemUtil;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.image.ImageOptions;
@@ -18,7 +17,7 @@ import static com.coder.imagine.module.ai.framework.ai.core.model.AiModelTestUti
  */
 public class OpenAiImageModelTests {
 
-    private static final String API_KEY = SystemUtil.get("OPENAI_API_KEY", "sk-xxxx");
+    private static final String API_KEY = System.getenv("OPENAI_PROXY_TEST_API_KEY");
 
     private final OpenAiImageModel imageModel = new OpenAiImageModel(OpenAiImageOptions.builder()
             .baseUrl("https://api.holdai.top/v1") // apiKey

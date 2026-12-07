@@ -168,6 +168,7 @@ spring:
 
 imagine:
   support-chat:
+    # 本地使用已忽略的 config/support-chat/application-my.yaml，部署时通过 OPENAI_API_KEY 注入。
     api-key: ${OPENAI_API_KEY:}
   ai: # 按「提供方 + 能力」分层，对齐 spring.ai.{provider}.{capability}
     gemini: # 谷歌：Gemini

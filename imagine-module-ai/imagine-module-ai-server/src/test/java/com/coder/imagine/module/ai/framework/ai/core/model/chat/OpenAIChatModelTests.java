@@ -24,7 +24,7 @@ public class OpenAIChatModelTests {
     private final OpenAiChatModel chatModel = OpenAiChatModel.builder()
             .options(OpenAiChatOptions.builder()
                     .baseUrl("https://api.holdai.top/v1")
-                    .apiKey("sk-z5joyRoV1iFEnh2SAi8QPNrIZTXyQSyxTmD5CoNDQbFixK2l") // apiKey
+                    .apiKey(System.getenv("OPENAI_PROXY_TEST_API_KEY"))
                     .model("gpt-5-nano-2025-08-07") // 模型
 //                    .model("o1") // 模型
                     .temperature(0.7)
