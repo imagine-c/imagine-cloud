@@ -353,7 +353,7 @@ DROP TABLE IF EXISTS infra_data_source_config;
 CREATE TABLE infra_data_source_config (
     id int8 NOT NULL,
   name varchar(100) NULL DEFAULT '',
-  support_chat_scope int2 DEFAULT 0 NOT NULL,
+  support_chat_scope_text varchar(500) NULL,
   query_scope_description varchar(500) NULL,
   url varchar(1024) NOT NULL,
   username varchar(255) NOT NULL,
@@ -369,6 +369,7 @@ ALTER TABLE infra_data_source_config ADD CONSTRAINT pk_infra_data_source_config 
 
 COMMENT ON COLUMN infra_data_source_config.id IS '主键编号';
 COMMENT ON COLUMN infra_data_source_config.name IS '参数名称';
+COMMENT ON COLUMN infra_data_source_config.support_chat_scope_text IS '客服可查询的业务范围，留空关闭';
 COMMENT ON COLUMN infra_data_source_config.url IS '数据源连接';
 COMMENT ON COLUMN infra_data_source_config.username IS '用户名';
 COMMENT ON COLUMN infra_data_source_config.password IS '密码';

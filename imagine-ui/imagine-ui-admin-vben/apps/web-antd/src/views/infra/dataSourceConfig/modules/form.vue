@@ -15,7 +15,7 @@ import {
 } from '#/api/infra/data-source-config';
 import { $t } from '#/locales';
 
-import { useFormSchema } from '../data';
+import { getSupportChatScopeText, useFormSchema } from '../data';
 
 const emit = defineEmits(['success']);
 const formData = ref<InfraDataSourceConfigApi.DataSourceConfig>();
@@ -48,6 +48,16 @@ const [Modal, modalApi] = useVbenModal({
     // 提交表单
     const data =
       (await formApi.getValues()) as InfraDataSourceConfigApi.DataSourceConfig;
+    // 接口用空字符串清除说明，省略字段会保留原值。
+    data.queryScopeDescription = data.queryScopeDescription?.trim() ?? '';
+    // 清空范围时显式提交空字符串，关闭该数据源的客服查询。
+    data.supportChatScopeText = data.url.startsWith('jdbc:mysql:')
+      ? (data.supportChatScopeText?.trim() ?? '')
+      : '';
+    if (formData.value?.id && !data.password) {
+      // 省略密码表示沿用已有连接凭据。
+      delete data.password;
+    }
     try {
       await (formData.value?.id
         ? updateDataSourceConfig(data)
@@ -75,7 +85,10 @@ const [Modal, modalApi] = useVbenModal({
     try {
       formData.value = await getDataSourceConfig(data.id);
       // 设置到 values
-      await formApi.setValues(formData.value);
+      await formApi.setValues({
+        ...formData.value,
+        supportChatScopeText: getSupportChatScopeText(formData.value),
+      });
     } finally {
       modalApi.unlock();
     }

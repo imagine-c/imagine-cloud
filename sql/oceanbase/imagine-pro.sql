@@ -218,7 +218,7 @@ DROP TABLE IF EXISTS `infra_data_source_config`;
 CREATE TABLE `infra_data_source_config`  (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键编号',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '参数名称',
-  `support_chat_scope` tinyint NOT NULL DEFAULT 0 COMMENT '客服查询范围 (0 关闭，1 本人资料，2 本人站内信，3 两者)',
+  `support_chat_scope_text` varchar(500) DEFAULT NULL COMMENT '客服可查询的业务范围，留空关闭',
   `query_scope_description` varchar(500) DEFAULT NULL COMMENT '业务范围说明，供客服按提问匹配数据源',
   `url` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '数据源连接',
   `username` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '用户名',

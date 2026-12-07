@@ -275,4 +275,9 @@ public interface ErrorCodeConstants {
     // ========== AI 用量分析 1-040-024-000 ==========
     ErrorCode USAGE_DAYS_INVALID = new ErrorCode(1_040_024_002, "统计天数必须在 1 到 {} 天之间");
 
+    // ========== 智能客服 1-040-025-000 ==========
+    ErrorCode SUPPORT_CHAT_KEY_MISSING = new ErrorCode(1_040_025_000, "智能客服尚未配置 OpenAI API Key");
+    ErrorCode SUPPORT_CHAT_MODEL_FAILED = new ErrorCode(1_040_025_001, "智能客服暂时无法获得模型回复，请稍后重试");
+    ErrorCode SUPPORT_CHAT_MCP_FAILED = new ErrorCode(1_040_025_002, "智能客服暂时无法查询个人数据，请稍后重试");
+
 }

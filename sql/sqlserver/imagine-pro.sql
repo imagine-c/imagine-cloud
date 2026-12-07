@@ -1056,7 +1056,7 @@ GO
 CREATE TABLE infra_data_source_config (
     id bigint NOT NULL PRIMARY KEY IDENTITY,
     name nvarchar(100) DEFAULT '' NOT NULL,
-    support_chat_scope tinyint DEFAULT 0 NOT NULL,
+    support_chat_scope_text nvarchar(500) NULL,
     query_scope_description nvarchar(500) NULL,
     url nvarchar(1024)  NOT NULL,
     username nvarchar(255)  NOT NULL,
@@ -1081,6 +1081,13 @@ EXEC sp_addextendedproperty
     'SCHEMA', N'dbo',
     'TABLE', N'infra_data_source_config',
     'COLUMN', N'name'
+GO
+
+EXEC sp_addextendedproperty
+    'MS_Description', N'客服可查询的业务范围，留空关闭',
+    'SCHEMA', N'dbo',
+    'TABLE', N'infra_data_source_config',
+    'COLUMN', N'support_chat_scope_text'
 GO
 
 EXEC sp_addextendedproperty

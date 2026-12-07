@@ -323,7 +323,7 @@ CREATE SEQUENCE infra_config_seq
 CREATE TABLE infra_data_source_config (
     id number  NOT NULL,
     name varchar2(100 char) DEFAULT '' NULL,
-    support_chat_scope number(1) DEFAULT 0 NOT NULL,
+    support_chat_scope_text varchar2(500 char) NULL,
     query_scope_description varchar2(500 char) NULL,
     url varchar2(1024 char)  NULL,
     username varchar2(255 char)  NULL,
@@ -339,6 +339,7 @@ ALTER TABLE infra_data_source_config ADD CONSTRAINT pk_infra_data_source_config 
 
 COMMENT ON COLUMN infra_data_source_config.id IS '主键编号';
 COMMENT ON COLUMN infra_data_source_config.name IS '参数名称';
+COMMENT ON COLUMN infra_data_source_config.support_chat_scope_text IS '客服可查询的业务范围，留空关闭';
 COMMENT ON COLUMN infra_data_source_config.url IS '数据源连接';
 COMMENT ON COLUMN infra_data_source_config.username IS '用户名';
 COMMENT ON COLUMN infra_data_source_config.password IS '密码';

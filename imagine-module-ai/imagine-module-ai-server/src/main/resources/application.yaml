@@ -167,6 +167,8 @@ spring:
           enabled: false # TODO @imagine：有 bug https://github.com/spring-projects/spring-ai/issues/4917 需要官方修复
 
 imagine:
+  support-chat:
+    api-key: ${OPENAI_API_KEY:}
   ai: # 按「提供方 + 能力」分层，对齐 spring.ai.{provider}.{capability}
     gemini: # 谷歌：Gemini
       chat:

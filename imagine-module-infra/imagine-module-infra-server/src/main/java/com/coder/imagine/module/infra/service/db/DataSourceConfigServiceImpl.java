@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Objects;
 
 import static com.coder.imagine.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static com.coder.imagine.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 import static com.coder.imagine.module.infra.enums.ErrorCodeConstants.DATA_SOURCE_CONFIG_NOT_EXISTS;
 import static com.coder.imagine.module.infra.enums.ErrorCodeConstants.DATA_SOURCE_CONFIG_NOT_OK;
 
@@ -35,7 +36,11 @@ public class DataSourceConfigServiceImpl implements DataSourceConfigService {
 
     @Override
     public Long createDataSourceConfig(DataSourceConfigSaveReqVO createReqVO) {
+        if (createReqVO.getPassword() == null) {
+            throw invalidParamException("新增数据源时请填写密码");
+        }
         DataSourceConfigDO config = BeanUtils.toBean(createReqVO, DataSourceConfigDO.class);
+        applySupportChatScope(config);
         validateConnectionOK(config);
 
         // 插入
@@ -47,8 +52,22 @@ public class DataSourceConfigServiceImpl implements DataSourceConfigService {
     @Override
     public void updateDataSourceConfig(DataSourceConfigSaveReqVO updateReqVO) {
         // 校验存在
-        validateDataSourceConfigExists(updateReqVO.getId());
+        DataSourceConfigDO current = validateDataSourceConfigExists(updateReqVO.getId());
         DataSourceConfigDO updateObj = BeanUtils.toBean(updateReqVO, DataSourceConfigDO.class);
+        boolean sameConnection = Objects.equals(current.getUrl(), updateObj.getUrl())
+                && Objects.equals(current.getUsername(), updateObj.getUsername());
+        // 只修改客服范围时沿用原密码；更换连接地址或账号必须重新提供密码。
+        if (updateObj.getPassword() == null) {
+            if (!sameConnection) {
+                throw invalidParamException("修改数据库地址或用户名时请重新填写密码");
+            }
+            updateObj.setPassword(current.getPassword());
+        }
+        // 更换连接或账号时须重新授权；同一连接省略范围则沿用已有授权。
+        if (!sameConnection && updateObj.getSupportChatScopeText() == null) {
+            updateObj.setSupportChatScopeText("");
+        }
+        applySupportChatScope(updateObj);
         validateConnectionOK(updateObj);
 
         // 更新
@@ -68,10 +87,12 @@ public class DataSourceConfigServiceImpl implements DataSourceConfigService {
         dataSourceConfigMapper.deleteByIds(ids);
     }
 
-    private void validateDataSourceConfigExists(Long id) {
-        if (dataSourceConfigMapper.selectById(id) == null) {
+    private DataSourceConfigDO validateDataSourceConfigExists(Long id) {
+        DataSourceConfigDO config = dataSourceConfigMapper.selectById(id);
+        if (config == null) {
             throw exception(DATA_SOURCE_CONFIG_NOT_EXISTS);
         }
+        return config;
     }
 
     @Override
@@ -90,6 +111,19 @@ public class DataSourceConfigServiceImpl implements DataSourceConfigService {
         // 补充 master 数据源
         result.add(0, buildMasterDataSourceConfig());
         return result;
+    }
+
+    private void applySupportChatScope(DataSourceConfigDO config) {
+        String text = config.getSupportChatScopeText();
+        if (text == null) {
+            return;
+        }
+        SupportChatScope scope = SupportChatScope.resolve(text);
+        if (scope.enabled() && (DataSourceConfigDO.ID_MASTER.equals(config.getId())
+                || config.getUrl() == null || !config.getUrl().startsWith("jdbc:mysql:"))) {
+            throw invalidParamException("客服查询仅支持登记的 MySQL 数据源");
+        }
+        config.setSupportChatScopeText(text.strip());
     }
 
     private void validateConnectionOK(DataSourceConfigDO config) {

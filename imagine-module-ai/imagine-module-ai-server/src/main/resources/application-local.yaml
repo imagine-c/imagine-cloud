@@ -1,6 +1,11 @@
 --- #################### 注册中心 + 配置中心相关配置 ####################
 
 spring:
+  config:
+    import:
+      # 兼容从项目根目录或 ai-server 目录启动；本机密钥文件位于资源目录外。
+      - optional:file:./imagine-module-ai/imagine-module-ai-server/config/support-chat/application-my.yaml
+      - optional:file:./config/support-chat/application-my.yaml
   cloud:
     nacos:
       server-addr: 127.0.0.1:8848 # Nacos 服务器地址

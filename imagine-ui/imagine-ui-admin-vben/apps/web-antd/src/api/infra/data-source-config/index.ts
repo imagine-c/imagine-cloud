@@ -5,9 +5,11 @@ export namespace InfraDataSourceConfigApi {
   export interface DataSourceConfig {
     id?: number;
     name: string;
+    queryScopeDescription?: null | string;
+    supportChatScopeText?: null | string;
     url: string;
     username: string;
-    password: string;
+    password?: string;
     createTime?: Date;
   }
 }
