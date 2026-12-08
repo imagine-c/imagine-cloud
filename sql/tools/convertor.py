@@ -818,7 +818,7 @@ def table_options_end(table_sql: str, start: int) -> int:
 def table_scripts(content: str) -> List[str]:
     """获得真实的 CREATE TABLE 语句，不包括 INSERT 数据、注释中的建表文本
 
-    相关 issue：https://github.com/YunaiV/ruoyi-vue-pro/issues/1273
+    相关 issue：https://github.com/imagine-c/imagine-cloud/issues/1273
     """
     return [statement for statement in split_statements(content) if CREATE_TABLE_PATTERN.match(statement)]
 

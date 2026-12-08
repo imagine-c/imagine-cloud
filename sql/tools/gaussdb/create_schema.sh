@@ -10,7 +10,7 @@ port="${GAUSSDB_PORT:?GAUSSDB_PORT 未设置，请设置为 GaussDB 的端口}"
 user="${GAUSSDB_USER:?GAUSSDB_USER 未设置，请设置为具有 CREATEDB 权限的数据库账号}"
 password="${GAUSSDB_PASSWORD:?GAUSSDB_PASSWORD 未设置，请设置为数据库账号的实际密码}"
 maintenance_db="${GAUSSDB_MAINTENANCE_DB:-postgres}"
-database="${GAUSSDB_DATABASE:-ruoyi-vue-pro}"
+database="${GAUSSDB_DATABASE:-imagine-cloud}"
 sql_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../opengauss" && pwd)"
 
 if [[ ! "${database}" =~ ^[A-Za-z0-9_-]+$ ]]; then

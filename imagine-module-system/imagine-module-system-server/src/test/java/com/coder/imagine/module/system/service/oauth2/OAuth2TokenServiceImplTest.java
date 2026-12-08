@@ -197,7 +197,7 @@ public class OAuth2TokenServiceImplTest extends BaseDbAndRedisUnitTest {
             mockedTime.when(LocalDateTime::now).thenReturn(now);
             newAccessTokenDO = oauth2TokenService.refreshAccessToken(refreshToken, clientId);
         }
-        // 断言，老的访问令牌保留，由其有效期自然结束（多标签页场景：https://github.com/YunaiV/ruoyi-vue-pro/issues/1332）
+        // 断言，老的访问令牌保留，由其有效期自然结束（多标签页场景：https://github.com/imagine-c/imagine-cloud/issues/1332）
         assertNotNull(oauth2AccessTokenMapper.selectByAccessToken(accessTokenDO.getAccessToken()));
         assertNotNull(oauth2AccessTokenRedisDAO.get(accessTokenDO.getAccessToken()));
         // 断言，新的访问令牌

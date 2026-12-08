@@ -46,7 +46,7 @@ public class CartServiceImpl implements CartService {
     public Long addCart(Long userId, AppCartAddReqVO addReqVO) {
         // 查询 TradeCartDO
         CartDO cart = cartMapper.selectByUserIdAndSkuId(userId, addReqVO.getSkuId());
-        // 校验 SKU：已存在时，按合并后的数量校验库存 https://github.com/YunaiV/ruoyi-vue-pro/issues/1267
+        // 校验 SKU：已存在时，按合并后的数量校验库存 https://github.com/imagine-c/imagine-cloud/issues/1267
         Integer count = cart != null ? cart.getCount() + addReqVO.getCount() : addReqVO.getCount();
         ProductSkuRespDTO sku = checkProductSku(addReqVO.getSkuId(), count);
 

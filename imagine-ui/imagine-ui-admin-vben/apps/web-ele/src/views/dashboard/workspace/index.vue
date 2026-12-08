@@ -32,21 +32,21 @@ const projectItems: WorkbenchProjectItem[] = [
   // 后端
   {
     color: '#6DB33F',
-    content: 'github.com/YunaiV/ruoyi-vue-pro',
+    content: 'github.com/imagine-c/imagine-cloud',
     date: '2025-01-02',
     group: 'Spring Boot 单体架构',
     icon: 'simple-icons:springboot',
-    title: 'ruoyi-vue-pro',
-    url: 'https://github.com/YunaiV/ruoyi-vue-pro',
+    title: 'imagine-cloud',
+    url: 'https://github.com/imagine-c/imagine-cloud',
   },
   {
     color: '#1890ff',
-    content: 'github.com/YunaiV/yudao-cloud',
+    content: 'github.com/imagine-c/yudao-cloud',
     date: '2025-04-05',
     group: 'Spring Cloud 微服务架构',
     icon: 'material-symbols:cloud-outline',
     title: 'imagine-cloud',
-    url: 'https://github.com/YunaiV/yudao-cloud',
+    url: 'https://github.com/imagine-c/yudao-cloud',
   },
   // PC 管理端
   {

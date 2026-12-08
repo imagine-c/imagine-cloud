@@ -155,7 +155,7 @@ public class MailTemplateServiceImpl implements MailTemplateService {
             return formattedContent;
         }
 
-        // 关联 Pull Request：https://gitee.com/zhijiantianya/ruoyi-vue-pro/pulls/1461 讨论
+        // 关联 Pull Request：https://gitee.com/zhijiantianya/imagine-cloud/pulls/1461 讨论
         // 2. 按标准 HTML 解析：完整文档保留 doctype、head 等内容，片段只返回片段
         boolean fullDocument = PATTERN_HTML_DOCUMENT.matcher(formattedContent).find();
         Document document = fullDocument ? Jsoup.parse(formattedContent) : Jsoup.parseBodyFragment(formattedContent);

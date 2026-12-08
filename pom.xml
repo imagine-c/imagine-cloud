@@ -35,7 +35,7 @@
 
     <name>${project.artifactId}</name>
     <description>imagine项目基础脚手架</description>
-    <url>https://github.com/YunaiV/ruoyi-vue-pro</url>
+    <url>https://github.com/imagine-c/imagine-cloud</url>
 
     <properties>
         <revision>2026.11-SNAPSHOT</revision>

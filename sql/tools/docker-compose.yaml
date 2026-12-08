@@ -1,4 +1,4 @@
-name: ruoyi-vue-pro
+name: imagine-cloud
 
 volumes:
     mysql: { }
@@ -21,7 +21,7 @@ services:
         environment:
             TZ: Asia/Shanghai
             MYSQL_ROOT_PASSWORD: 123456
-            MYSQL_DATABASE: ruoyi-vue-pro
+            MYSQL_DATABASE: imagine-cloud
         ports:
             - "3306:3306"
         volumes:
@@ -41,14 +41,14 @@ services:
         environment:
             POSTGRES_USER: root
             POSTGRES_PASSWORD: 123456
-            POSTGRES_DB: ruoyi-vue-pro
+            POSTGRES_DB: imagine-cloud
         ports:
             - "5432:5432"
         volumes:
             - postgres:/var/lib/postgresql/data
             # 注入初始化脚本
             - ../postgresql/quartz.sql:/docker-entrypoint-initdb.d/quartz.sql:ro
-            - ../postgresql/imagine-pro.sql:/docker-entrypoint-initdb.d/ruoyi-vue-pro.sql:ro
+            - ../postgresql/imagine-pro.sql:/docker-entrypoint-initdb.d/imagine-cloud.sql:ro
 
     oracle:
         image: gvenzl/oracle-xe:18-slim-faststart
@@ -152,7 +152,7 @@ services:
             - ../highgo/quartz.sql:/tmp/quartz.sql:ro
             - ../highgo/imagine-pro.sql:/tmp/schema.sql:ro
 
-    # 瀚高初始化：使用 PostgreSQL 客户端创建 ruoyi-vue-pro 数据库并导入 sql/highgo 脚本，只允许创建全新数据库
+    # 瀚高初始化：使用 PostgreSQL 客户端创建 imagine-cloud 数据库并导入 sql/highgo 脚本，只允许创建全新数据库
     # 只支持 PostgreSQL 客户端可用的认证方式（例如 md5、scram-sha-256），SM3 等专有认证请使用瀚高客户端手动导入
     # 执行：HIGHGO_PASSWORD='数据库密码' docker compose run --rm highgo-init
     highgo-init:
@@ -165,7 +165,7 @@ services:
             HIGHGO_USER: ${HIGHGO_USER:-highgo}
             HIGHGO_PASSWORD: ${HIGHGO_PASSWORD:-}
             HIGHGO_MAINTENANCE_DB: ${HIGHGO_MAINTENANCE_DB:-highgo}
-            HIGHGO_DATABASE: ruoyi-vue-pro
+            HIGHGO_DATABASE: imagine-cloud
         entrypoint: ["bash", "/tmp/create_schema.sh"]
         volumes:
             - ../highgo/quartz.sql:/tmp/quartz.sql:ro
@@ -257,7 +257,7 @@ services:
             start_period: 60s
             retries: 30
 
-    # TiDB 初始化：设置 root 密码，创建 ruoyi-vue-pro 数据库并导入 MySQL 脚本，只允许创建全新数据库
+    # TiDB 初始化：设置 root 密码，创建 imagine-cloud 数据库并导入 MySQL 脚本，只允许创建全新数据库
     # 执行：docker compose run --rm tidb-init
     tidb-init:
         image: mysql:8.0.33
@@ -266,7 +266,7 @@ services:
         environment:
             TIDB_HOST: tidb
             TIDB_PORT: 4000
-            TIDB_DATABASE: ruoyi-vue-pro
+            TIDB_DATABASE: imagine-cloud
             TIDB_PASSWORD: "123456"
         entrypoint: ["bash", "/tmp/create_schema.sh"]
         volumes:
@@ -276,7 +276,7 @@ services:
 
     # MogDB 测试库：云和恩墨官方容器镜像（仅用于测试），属于 mogdb profile，默认不启动
     # 启动：docker compose up -d mogdb
-    # 初始化：docker compose exec -u omm mogdb bash /tmp/create_schema.sh（创建 PG 兼容模式的 ruoyi-vue-pro 数据库，并导入 sql/opengauss 脚本）
+    # 初始化：docker compose exec -u omm mogdb bash /tmp/create_schema.sh（创建 PG 兼容模式的 imagine-cloud 数据库，并导入 sql/opengauss 脚本）
     mogdb:
         image: swr.cn-north-4.myhuaweicloud.com/mogdb/mogdb:5.0.0
         profiles: ["mogdb"]

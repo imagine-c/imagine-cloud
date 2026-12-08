@@ -154,7 +154,7 @@ public class PmsKnowledgeDocumentController {
                 && Boolean.FALSE.equals(documentVO.getDownloadStatus())) {
             documentVO.setContent(null);
         }
-        // 1.3 忽略已删除的标签编号，避免编辑回显后保存被拒：https://github.com/YunaiV/ruoyi-vue-pro/issues/1275
+        // 1.3 忽略已删除的标签编号，避免编辑回显后保存被拒：https://github.com/imagine-c/imagine-cloud/issues/1275
         Set<Long> existLabelIds = documentLabelService.getDocumentLabelMap(document.getLabelIds()).keySet();
         documentVO.setLabelIds(filterList(document.getLabelIds(), existLabelIds::contains));
 

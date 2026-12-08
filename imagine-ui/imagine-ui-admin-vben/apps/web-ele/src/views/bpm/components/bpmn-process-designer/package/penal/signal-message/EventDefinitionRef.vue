@@ -8,7 +8,7 @@ defineOptions({ name: 'EventDefinitionRef' });
 /**
  * 消息、信号事件引用的消息/信号：支持中间捕获事件（消息、信号）、中间抛出事件（信号）
  *
- * 相关 issue：https://github.com/YunaiV/yudao-cloud/issues/271
+ * 相关 issue：https://github.com/imagine-c/yudao-cloud/issues/271
  */
 const props = defineProps({
   businessObject: { type: Object, default: () => ({}) },

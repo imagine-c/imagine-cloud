@@ -28,7 +28,7 @@ export DM_JDBC_PASSWORD='本地测试密码'
 
 ## 3. 执行测试
 
-在 `ruoyi-vue-pro` 仓库根目录（包含 `sql/` 目录的一级）执行：
+在 `imagine-cloud` 仓库根目录（包含 `sql/` 目录的一级）执行：
 
 ```bash
 # 使用 JDK8：Spring Boot 2.7.18 + Flowable 6.8.0

@@ -118,7 +118,7 @@ public class DeptServiceImpl implements DeptService {
      * 校验部门们是否都在用户的数据权限范围内，任一不在则整体拒绝
      *
      * 原因：数据权限插件只会删除范围内的部门，导致批量删除时“部分成功”
-     * 相关 PR：https://gitee.com/zhijiantianya/ruoyi-vue-pro/pulls/1582
+     * 相关 PR：https://gitee.com/zhijiantianya/imagine-cloud/pulls/1582
      *
      * @param ids 部门编号数组
      * @param userId 用户编号

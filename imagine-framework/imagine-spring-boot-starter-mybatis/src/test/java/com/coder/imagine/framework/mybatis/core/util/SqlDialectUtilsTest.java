@@ -1669,8 +1669,8 @@ public class SqlDialectUtilsTest {
 
     @Test
     public void testResolveDialect_accepted() throws SQLException {
-        assertEquals(Dialect.POSTGRESQL, resolve("PostgreSQL", "jdbc:postgresql://127.0.0.1:5432/ruoyi-vue-pro", 17));
-        assertEquals(Dialect.POSTGRESQL, resolve("PostgreSQL", "jdbc:p6spy:postgresql://127.0.0.1:5432/ruoyi-vue-pro", 17));
+        assertEquals(Dialect.POSTGRESQL, resolve("PostgreSQL", "jdbc:postgresql://127.0.0.1:5432/imagine-cloud", 17));
+        assertEquals(Dialect.POSTGRESQL, resolve("PostgreSQL", "jdbc:p6spy:postgresql://127.0.0.1:5432/imagine-cloud", 17));
         assertEquals(Dialect.ORACLE, resolve("Oracle", "jdbc:oracle:thin:@127.0.0.1:1521:xe", 21));
         assertEquals(Dialect.SQLSERVER, resolve("Microsoft SQL Server", "jdbc:sqlserver://127.0.0.1:1433", 16));
         assertEquals(Dialect.SQLSERVER, resolve("Microsoft SQL Server", "jdbc:sqlserver://127.0.0.1:1433", 11));
@@ -1679,12 +1679,12 @@ public class SqlDialectUtilsTest {
     @Test
     public void testResolveDialect_original() throws SQLException {
         // MySQL 族
-        assertEquals(Dialect.ORIGINAL, resolve("MySQL", "jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro", 8));
-        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:mariadb://127.0.0.1:3306/ruoyi-vue-pro", 11));
+        assertEquals(Dialect.ORIGINAL, resolve("MySQL", "jdbc:mysql://127.0.0.1:3306/imagine-cloud", 8));
+        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:mariadb://127.0.0.1:3306/imagine-cloud", 11));
         // MariaDB 产品名已登记：p6spy 包装、MySQL 驱动 URL 同样为原有片段，不因登记而变为不支持
-        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:p6spy:mariadb://127.0.0.1:3306/ruoyi-vue-pro", 11));
-        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro", 11));
-        assertEquals(Dialect.ORIGINAL, resolve("OceanBase", "jdbc:oceanbase://127.0.0.1:2881/ruoyi-vue-pro", 4));
+        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:p6spy:mariadb://127.0.0.1:3306/imagine-cloud", 11));
+        assertEquals(Dialect.ORIGINAL, resolve("MariaDB", "jdbc:mysql://127.0.0.1:3306/imagine-cloud", 11));
+        assertEquals(Dialect.ORIGINAL, resolve("OceanBase", "jdbc:oceanbase://127.0.0.1:2881/imagine-cloud", 4));
         // 已有旧路径：H2
         assertEquals(Dialect.ORIGINAL, resolve("H2", "jdbc:h2:mem:testdb;MODE=MYSQL", 2));
         // 达梦、神通：单独识别，未单独处理的片段仍为原有片段

@@ -93,7 +93,7 @@ public class OAuth2TokenServiceImpl implements OAuth2TokenService {
         // 创建访问令牌
         // 注意：不删除该刷新令牌下的旧访问令牌，由其有效期自然结束，退出登录时再一并删除
         // 原因是：多个标签页共享同一个刷新令牌，若刷新时删除，会使其它标签页的访问令牌失效，导致互相刷新甚至被踢下线
-        // 相关 issue：https://github.com/YunaiV/ruoyi-vue-pro/issues/1332
+        // 相关 issue：https://github.com/imagine-c/imagine-cloud/issues/1332
         return createOAuth2AccessToken(refreshTokenDO, clientDO);
     }
 
@@ -147,7 +147,7 @@ public class OAuth2TokenServiceImpl implements OAuth2TokenService {
         oauth2AccessTokenMapper.deleteById(accessTokenDO.getId());
         oauth2AccessTokenRedisDAO.delete(accessToken);
         // 删除同一刷新令牌下的其它访问令牌。原因是：刷新时保留了旧访问令牌，多个标签页可能各持有一个，需一并删除
-        // 相关 issue：https://github.com/YunaiV/ruoyi-vue-pro/issues/1332
+        // 相关 issue：https://github.com/imagine-c/imagine-cloud/issues/1332
         removeAccessTokenListByRefreshToken(accessTokenDO.getRefreshToken());
         // 删除刷新令牌
         oauth2RefreshTokenMapper.deleteByRefreshToken(accessTokenDO.getRefreshToken());

@@ -450,7 +450,7 @@ public class TradeOrderUpdateServiceImpl implements TradeOrderUpdateService {
      */
     private TradeOrderDO validateOrderDeliverable(Long id) {
         TradeOrderDO order = validateOrderExists(id);
-        // 1.1 校验订单状态：仅待发货、已发货（修改物流信息）可发货，见 https://github.com/YunaiV/ruoyi-vue-pro/issues/1310
+        // 1.1 校验订单状态：仅待发货、已发货（修改物流信息）可发货，见 https://github.com/imagine-c/imagine-cloud/issues/1310
         if (!TradeOrderStatusEnum.isUndelivered(order.getStatus())
                 && !TradeOrderStatusEnum.isDelivered(order.getStatus())) {
             throw exception(ORDER_DELIVERY_FAIL_STATUS_NOT_UNDELIVERED);

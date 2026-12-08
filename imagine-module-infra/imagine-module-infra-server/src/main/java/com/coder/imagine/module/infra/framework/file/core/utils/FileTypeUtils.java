@@ -117,7 +117,7 @@ public class FileTypeUtils {
         response.setHeader("X-Content-Type-Options", "nosniff");
         // 设置内容显示、下载文件名：https://www.cnblogs.com/wq-9/articles/12165056.html
         if (isImage(mineType) && !isScriptable(mineType)) {
-            // 参见 https://github.com/YunaiV/ruoyi-vue-pro/issues/692 讨论
+            // 参见 https://github.com/imagine-c/imagine-cloud/issues/692 讨论
             response.setHeader("Content-Disposition", buildContentDisposition("inline", filename));
         } else {
             // SVG 等可携带脚本的文件：直接打开时按附件下载；保留原类型，页面中作为图片引用时仍可显示

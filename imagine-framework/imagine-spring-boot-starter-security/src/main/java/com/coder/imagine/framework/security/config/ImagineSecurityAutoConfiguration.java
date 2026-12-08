@@ -77,7 +77,7 @@ public class ImagineSecurityAutoConfiguration {
     /**
      * Token 过滤器由 Spring Security FilterChain 管理，禁止 Spring Boot 再注册为 Servlet 全局 Filter
      *
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/issues/1198">Issue #1198</a>
+     * @see <a href="https://github.com/imagine-c/imagine-cloud/issues/1198">Issue #1198</a>
      */
     @Bean
     public FilterRegistrationBean<TokenAuthenticationFilter> tokenAuthenticationFilterRegistration(

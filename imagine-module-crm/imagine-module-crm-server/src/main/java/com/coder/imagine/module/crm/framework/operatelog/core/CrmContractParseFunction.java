@@ -24,7 +24,7 @@ public class CrmContractParseFunction implements IParseFunction {
 
     @Override
     public boolean executeBefore() {
-        // 可见 https://github.com/YunaiV/ruoyi-vue-pro/pull/1247 描述
+        // 可见 https://github.com/imagine-c/imagine-cloud/pull/1247 描述
         return false;
     }
 

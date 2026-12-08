@@ -104,7 +104,7 @@ public class FmsClosingTemplateServiceImplTest extends BaseDbUnitTest {
     }
 
     /**
-     * 电话费记入销售费用-通讯费，见 https://github.com/YunaiV/ruoyi-vue-pro/issues/1326
+     * 电话费记入销售费用-通讯费，见 https://github.com/imagine-c/imagine-cloud/issues/1326
      */
     @Test
     public void testInitializeClosingTemplates_presetSubjects() {

@@ -402,7 +402,7 @@ watch(() => props.businessObject, syncFromBusinessObject, { deep: true });
         <template #icon>
           <IconifyIcon icon="ep:comment" />
         </template>
-        <!-- 相关 issue：https://github.com/YunaiV/yudao-cloud/issues/271 -->
+        <!-- 相关 issue：https://github.com/imagine-c/yudao-cloud/issues/271 -->
         <EventDefinitionRef
           :business-object="elementBusinessObject"
           :type="elementType"

@@ -54,7 +54,7 @@ public class GlobalExceptionHandlerTest {
     public void testDefaultExceptionHandler_tableNotExists_mysql() {
         // 准备参数
         Exception ex = new RuntimeException("nested exception",
-                new SQLException("Table 'ruoyi-vue-pro.erp_product' doesn't exist", "42S02", 1146));
+                new SQLException("Table 'imagine-cloud.erp_product' doesn't exist", "42S02", 1146));
 
         // 调用
         CommonResult<?> result = globalExceptionHandler.defaultExceptionHandler(request, ex);

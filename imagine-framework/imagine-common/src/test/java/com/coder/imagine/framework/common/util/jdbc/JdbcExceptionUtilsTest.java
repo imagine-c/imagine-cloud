@@ -19,7 +19,7 @@ public class JdbcExceptionUtilsTest {
     @Test
     public void testIsTableNotExists_mysql() {
         assertTrue(JdbcExceptionUtils.isTableNotExists(
-                new SQLException("Table 'ruoyi-vue-pro.bpm_category' doesn't exist", "42S02", 1146)));
+                new SQLException("Table 'imagine-cloud.bpm_category' doesn't exist", "42S02", 1146)));
         // SQLState 识别，不依赖文案
         assertTrue(JdbcExceptionUtils.isTableNotExists(new SQLException("unknown", "42S02", 1146)));
     }
@@ -50,9 +50,9 @@ public class JdbcExceptionUtilsTest {
     public void testIsTableNotExists_messageFallback() {
         // 未携带 SQLState 时，兜底匹配 MySQL 文案
         assertTrue(JdbcExceptionUtils.isTableNotExists(
-                new SQLException("Table 'ruoyi-vue-pro.mp_account' doesn't exist")));
+                new SQLException("Table 'imagine-cloud.mp_account' doesn't exist")));
         assertTrue(JdbcExceptionUtils.isTableNotExists(
-                new RuntimeException("### Cause: Table 'ruoyi-vue-pro.mp_account' doesn't exist")));
+                new RuntimeException("### Cause: Table 'imagine-cloud.mp_account' doesn't exist")));
     }
 
     // ========== 表不存在：异常链 ==========

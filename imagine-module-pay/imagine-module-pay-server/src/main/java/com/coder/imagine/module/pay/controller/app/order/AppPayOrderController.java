@@ -106,7 +106,7 @@ public class AppPayOrderController {
     /**
      * 判断订单是否属于当前登录用户，需同时匹配用户编号和用户类型
      *
-     * 相关 issue：https://github.com/YunaiV/ruoyi-vue-pro/issues/1303
+     * 相关 issue：https://github.com/imagine-c/imagine-cloud/issues/1303
      *
      * @param order 支付订单
      * @return 是否属于

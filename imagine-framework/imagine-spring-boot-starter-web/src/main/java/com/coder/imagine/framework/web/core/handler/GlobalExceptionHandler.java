@@ -337,7 +337,7 @@ public class GlobalExceptionHandler {
             }
         }
         // ServiceException 的错误码可能为成功码，直接调用 CommonResult.error 会抛出异常，此处统一按系统异常处理。
-        // 详见 Issue #1196：https://github.com/YunaiV/ruoyi-vue-pro/issues/1196
+        // 详见 Issue #1196：https://github.com/imagine-c/imagine-cloud/issues/1196
         if (CommonResult.isSuccess(ex.getCode())) {
             return CommonResult.error(INTERNAL_SERVER_ERROR.getCode(), INTERNAL_SERVER_ERROR.getMsg());
         }

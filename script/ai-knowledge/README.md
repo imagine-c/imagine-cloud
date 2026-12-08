@@ -10,7 +10,7 @@
 ## 启动
 
 ```bash
-cd ruoyi-vue-pro/script/ai-knowledge
+cd imagine-cloud/script/ai-knowledge
 # 全部启动
 docker compose up -d
 # 只启动 Docling

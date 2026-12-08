@@ -842,7 +842,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
     /**
      * 校验动态表单的必填字段
      *
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/pull/1245">相关 issue</a>
+     * @see <a href="https://github.com/imagine-c/imagine-cloud/pull/1245">相关 issue</a>
      */
     private void validateDynamicFormRequiredFields(ProcessDefinition definition, Map<String, Object> variables) {
         // 流程定义不存在时，交给 createProcessInstance0 统一校验，避免空指针

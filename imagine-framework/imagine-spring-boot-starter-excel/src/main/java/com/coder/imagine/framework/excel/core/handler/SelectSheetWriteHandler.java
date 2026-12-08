@@ -61,7 +61,7 @@ public class SelectSheetWriteHandler implements SheetWriteHandler {
         int colIndex = 0;
         boolean ignoreUnannotated = head.isAnnotationPresent(ExcelIgnoreUnannotated.class);
         for (Field field : head.getDeclaredFields()) {
-            // 关联 https://github.com/YunaiV/ruoyi-vue-pro/pull/853
+            // 关联 https://github.com/imagine-c/imagine-cloud/pull/853
             // 1.1 忽略 static final 或 transient 的字段
             if (isStaticFinalOrTransient(field) ) {
                 continue;
@@ -133,7 +133,7 @@ public class SelectSheetWriteHandler implements SheetWriteHandler {
         DataValidationHelper helper = writeSheetHolder.getSheet().getDataValidationHelper(); // 需要设置下拉框的 sheet 页的数据验证助手
         Workbook workbook = writeWorkbookHolder.getWorkbook(); // 获得工作簿
         List<KeyValue<Integer, List<String>>> keyValues = convertList(selectMap.entrySet(), entry -> new KeyValue<>(entry.getKey(), entry.getValue()));
-        // 对应 issue：https://github.com/YunaiV/ruoyi-vue-pro/pull/1217
+        // 对应 issue：https://github.com/imagine-c/imagine-cloud/pull/1217
         // 空字典/空选项源：跳过该列下拉，避免拼出 $F$1:$F$0 非法区间致 POI FormulaParseException（该列退化为普通文本列）
         keyValues.removeIf(item -> CollUtil.isEmpty(item.getValue()));
         if (CollUtil.isEmpty(keyValues)) {

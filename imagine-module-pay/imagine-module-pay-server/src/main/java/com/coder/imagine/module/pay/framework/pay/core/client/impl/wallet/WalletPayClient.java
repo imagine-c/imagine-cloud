@@ -184,7 +184,7 @@ public class WalletPayClient extends AbstractPayClient<NonePayClientConfig> {
                     outRefundNo, "");
         }
         // 退款成功：以已提交的钱包退款流水为准，不依赖退款单的状态
-        // 例如说：钱包已退款入账，但更新退款单失败，退款单仍是 WAITING。关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+        // 例如说：钱包已退款入账，但更新退款单失败，退款单仍是 WAITING。关联 https://github.com/imagine-c/imagine-cloud/issues/1290
         PayWalletTransactionDO walletTransaction = walletTransactionService.getWalletTransaction(
                 String.valueOf(payRefund.getId()), PayWalletBizTypeEnum.PAYMENT_REFUND);
         if (walletTransaction != null) {

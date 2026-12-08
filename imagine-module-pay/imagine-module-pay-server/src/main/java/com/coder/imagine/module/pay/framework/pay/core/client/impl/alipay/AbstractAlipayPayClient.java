@@ -246,7 +246,7 @@ public abstract class AbstractAlipayPayClient extends AbstractPayClient<AlipayPa
             // 查询失败，不代表退款失败，返回结果未知，继续等待。例如说：
             // ① “ACQ.SYSTEM_ERROR”系统错误
             // ② “ACQ.TRADE_NOT_EXIST”交易不存在：官方建议确认外部订单号、交易号是否正确，是交易维度的错误，不是退款单明确失败的状态
-            // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+            // 关联 https://github.com/imagine-c/imagine-cloud/issues/1290
             return PayRefundRespDTO.waitingOf(null, outRefundNo, response);
         }
         // 2.2 创建返回结果

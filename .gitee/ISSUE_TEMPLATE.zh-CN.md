@@ -4,7 +4,7 @@
 
 ### 基本信息
 
-- ruoyi-vue-pro 版本：
+- imagine-cloud 版本：
 - 操作系统：
 - 数据库：
 

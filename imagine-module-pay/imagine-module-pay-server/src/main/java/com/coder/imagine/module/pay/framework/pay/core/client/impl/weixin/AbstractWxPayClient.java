@@ -298,7 +298,7 @@ public abstract class AbstractWxPayClient extends AbstractPayClient<WxPayClientC
             }
         } catch (WxPayException e) {
             // 网络异常、系统错误时，退款可能已受理，不能误判为退款失败：网络异常抛出，系统错误返回结果未知，后续查询确认、或者使用原退款单号重新发起
-            // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+            // 关联 https://github.com/imagine-c/imagine-cloud/issues/1290
             if (hasCause(e, IOException.class)) {
                 throw e;
             }
@@ -404,7 +404,7 @@ public abstract class AbstractWxPayClient extends AbstractPayClient<WxPayClientC
             }
         } catch (WxPayException e) {
             // 查询不到退款单：可能退款请求未受理、或者尚未生成退款单，返回结果未知，不能作为退款失败
-            // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+            // 关联 https://github.com/imagine-c/imagine-cloud/issues/1290
             if (ObjectUtils.equalsAny(e.getErrCode(), "REFUNDNOTEXIST", "RESOURCE_NOT_EXISTS")) {
                 return PayRefundRespDTO.waitingOf(null, outRefundNo, e.getXmlString());
             }

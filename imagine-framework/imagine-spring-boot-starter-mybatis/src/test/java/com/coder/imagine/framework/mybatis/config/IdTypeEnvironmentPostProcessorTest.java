@@ -40,7 +40,7 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_highGoNativeUrl() {
         // 准备参数
-        StandardEnvironment environment = buildEnvironment("jdbc:highgo://127.0.0.1:5866/ruoyi-vue-pro", null);
+        StandardEnvironment environment = buildEnvironment("jdbc:highgo://127.0.0.1:5866/imagine-cloud", null);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -54,7 +54,7 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_gaussDBNativeUrl() {
         // 准备参数
-        StandardEnvironment environment = buildEnvironment("jdbc:gaussdb://127.0.0.1:8000/ruoyi-vue-pro", null);
+        StandardEnvironment environment = buildEnvironment("jdbc:gaussdb://127.0.0.1:8000/imagine-cloud", null);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -68,7 +68,7 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_openGaussNativeUrl() {
         // 准备参数：openGauss、MogDB 使用 openGauss JDBC 驱动
-        StandardEnvironment environment = buildEnvironment("jdbc:opengauss://127.0.0.1:15432/ruoyi-vue-pro", null);
+        StandardEnvironment environment = buildEnvironment("jdbc:opengauss://127.0.0.1:15432/imagine-cloud", null);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -96,8 +96,8 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_notNormalizedNativeUrls() {
         // 海量 Vastbase 原生驱动、PolarDB（兼容 Oracle）未按 PostgreSQL 处理：保持自增主键，且不设置 Quartz Delegate
-        for (String url : Arrays.asList("jdbc:vastbase://127.0.0.1:5432/ruoyi-vue-pro",
-                "jdbc:polardb://127.0.0.1:1521/ruoyi-vue-pro")) {
+        for (String url : Arrays.asList("jdbc:vastbase://127.0.0.1:5432/imagine-cloud",
+                "jdbc:polardb://127.0.0.1:1521/imagine-cloud")) {
             // 准备参数
             StandardEnvironment environment = buildEnvironment(url, null);
 
@@ -113,7 +113,7 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_postgresqlUrl() {
         // 准备参数
-        StandardEnvironment environment = buildEnvironment("jdbc:postgresql://127.0.0.1:5866/ruoyi-vue-pro", null);
+        StandardEnvironment environment = buildEnvironment("jdbc:postgresql://127.0.0.1:5866/imagine-cloud", null);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -127,7 +127,7 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testPostProcessEnvironment_mysqlUrl() {
         // 准备参数
-        StandardEnvironment environment = buildEnvironment("jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro", null);
+        StandardEnvironment environment = buildEnvironment("jdbc:mysql://127.0.0.1:3306/imagine-cloud", null);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -143,7 +143,7 @@ public class IdTypeEnvironmentPostProcessorTest {
         Map<String, Object> explicit = new HashMap<>();
         explicit.put(ID_TYPE_KEY, "ASSIGN_ID");
         explicit.put(QUARTZ_DELEGATE_KEY, "org.quartz.impl.jdbcjobstore.StdJDBCDelegate");
-        StandardEnvironment environment = buildEnvironment("jdbc:highgo://127.0.0.1:5866/ruoyi-vue-pro", explicit);
+        StandardEnvironment environment = buildEnvironment("jdbc:highgo://127.0.0.1:5866/imagine-cloud", explicit);
 
         // 调用
         processor.postProcessEnvironment(environment, null);
@@ -157,18 +157,18 @@ public class IdTypeEnvironmentPostProcessorTest {
     @Test
     public void testGetDbType_normalizePostgreSQLCompatible() {
         // 按 PostgreSQL 处理：瀚高、openGauss（MogDB）、GaussDB 的原生驱动
-        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:highgo://127.0.0.1:5866/ruoyi-vue-pro"));
-        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:opengauss://127.0.0.1:15432/ruoyi-vue-pro"));
-        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:gaussdb://127.0.0.1:8000/ruoyi-vue-pro"));
-        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:postgresql://127.0.0.1:5432/ruoyi-vue-pro"));
+        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:highgo://127.0.0.1:5866/imagine-cloud"));
+        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:opengauss://127.0.0.1:15432/imagine-cloud"));
+        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:gaussdb://127.0.0.1:8000/imagine-cloud"));
+        assertEquals(DbType.POSTGRE_SQL, JdbcUtils.getDbType("jdbc:postgresql://127.0.0.1:5432/imagine-cloud"));
         // 保持 MyBatis Plus 的识别结果
-        assertEquals(DbType.MYSQL, JdbcUtils.getDbType("jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro"));
+        assertEquals(DbType.MYSQL, JdbcUtils.getDbType("jdbc:mysql://127.0.0.1:3306/imagine-cloud"));
         assertEquals(DbType.KINGBASE_ES, JdbcUtils.getDbType("jdbc:kingbase8://127.0.0.1:54321/test"));
         assertEquals(DbType.DM, JdbcUtils.getDbType("jdbc:dm://127.0.0.1:5236?schema=RUOYI_VUE_PRO"));
-        assertEquals(DbType.VASTBASE, JdbcUtils.getDbType("jdbc:vastbase://127.0.0.1:5432/ruoyi-vue-pro"));
+        assertEquals(DbType.VASTBASE, JdbcUtils.getDbType("jdbc:vastbase://127.0.0.1:5432/imagine-cloud"));
         assertEquals(DbType.OSCAR, JdbcUtils.getDbType("jdbc:oscar://127.0.0.1:2003/OSRDB"));
         // PolarDB：MyBatis Plus 识别为 POLARDB，不按 PostgreSQL 处理
-        assertEquals(DbType.POLARDB, JdbcUtils.getDbType("jdbc:polardb://127.0.0.1:1521/ruoyi-vue-pro"));
+        assertEquals(DbType.POLARDB, JdbcUtils.getDbType("jdbc:polardb://127.0.0.1:1521/imagine-cloud"));
     }
 
     private static StandardEnvironment buildEnvironment(String url, Map<String, Object> extra) {

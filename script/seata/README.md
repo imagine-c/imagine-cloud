@@ -7,7 +7,7 @@
 Seata Server 的启动、配置、验证及使用限制，请阅读项目文档《分布式事务》，本文只列出材料及分支适用范围：
 
 - 微服务项目 imagine-cloud：<https://cloud.iocoder.cn/distributed-transaction/>
-- 单体项目 ruoyi-vue-pro：<https://doc.iocoder.cn/distributed-transaction/>
+- 单体项目 imagine-cloud：<https://doc.iocoder.cn/distributed-transaction/>
 
 ## 1. 材料清单
 
@@ -22,7 +22,7 @@ Seata Server 的启动、配置、验证及使用限制，请阅读项目文档�
 
 示例的包名分别在 `system-server`、`infra-server` 的 `imagine.info.base-package` 下，才能被 Spring、MyBatis 扫描到。不修改 `imagine-module-infra-api` 模块、已有的 `RpcConfiguration` 及安全配置。
 
-单体项目 ruoyi-vue-pro 的 `script/seata/` 目录使用同样的 SQL、依赖片段，以及订单、账户的 DO、Mapper、Service；差异是单体项目在同一个进程中直接调用账户 Service，没有 Feign 相关的类，依赖片段添加到全局事务入口所在的 `imagine-module-system/pom.xml`。
+单体项目 imagine-cloud 的 `script/seata/` 目录使用同样的 SQL、依赖片段，以及订单、账户的 DO、Mapper、Service；差异是单体项目在同一个进程中直接调用账户 Service，没有 Feign 相关的类，依赖片段添加到全局事务入口所在的 `imagine-module-system/pom.xml`。
 
 ## 2. 分支适用范围
 

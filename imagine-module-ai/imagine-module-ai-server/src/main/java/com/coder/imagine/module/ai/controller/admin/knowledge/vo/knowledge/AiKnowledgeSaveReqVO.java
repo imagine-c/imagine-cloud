@@ -19,12 +19,12 @@ public class AiKnowledgeSaveReqVO {
     @Schema(description = "编号", example = "1204")
     private Long id;
 
-    @Schema(description = "知识库名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "ruoyi-vue-pro 用户指南")
+    @Schema(description = "知识库名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "imagine-cloud 用户指南")
     @NotBlank(message = "知识库名称不能为空")
     @Size(max = 100, message = "知识库名称不能超过 100 个字符")
     private String name;
 
-    @Schema(description = "知识库描述", example = "存储 ruoyi-vue-pro 操作文档")
+    @Schema(description = "知识库描述", example = "存储 imagine-cloud 操作文档")
     @Size(max = 500, message = "知识库描述不能超过 500 个字符")
     private String description;
 
